@@ -1,20 +1,17 @@
 class Solution {
     public int[] twoSum(int[] numbers, int target) {
-        int[] ans = new int[2];
-        int left = 0;
-        int right = numbers.length - 1;
-        while(left < right){
-            int s = numbers[left]+ numbers[right];
-            if(s == target){
-                ans[0] = left + 1;
-                ans[1] = right +1;
-                return ans; 
-            }else if(s > target){
-                right--;
+        int p = 0;
+        int q = numbers.length -1;
+        while(p < q ){
+            int total = numbers[p] + numbers[q];
+            if(total == target){
+                return new int[] {p+1, q+1};
+            }else if(total > target){
+                q--;
             }else{
-                left++;
+                p++;
             }
         }
-        return ans;
+        return new int[] {p+1, q+1};
     }
 }
