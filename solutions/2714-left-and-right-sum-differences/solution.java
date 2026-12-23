@@ -1,0 +1,23 @@
+class Solution {
+    public int[] leftRightDifference(int[] nums) {
+        
+        int[] ans = new int[nums.length];
+        for(int i = 0; i < nums.length; i++){
+            int leftSum = 0;
+            int rightSum = 0;
+            for(int j = 0; j < nums.length; j++){
+                if(i > j){
+                    leftSum += nums[j];
+                }else if(i < j){
+                    rightSum += nums[j];
+                }
+            }
+            if(leftSum > rightSum){
+                    ans[i] = leftSum - rightSum;
+            }else{
+                ans[i] = rightSum - leftSum;
+            }
+        }
+        return ans;
+    }
+}
